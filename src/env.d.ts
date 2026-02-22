@@ -39,6 +39,7 @@ interface Window {
   Cookie: {
     get: (key: string) => string
   }
+  __bh_exportJobsToApi?: (options: { endpoint: string, token?: string, maxPages?: number, includeDetail?: boolean, pageDelayMs?: number, dryRun?: boolean }) => Promise<{ handled: number }>
   [key: string]: any
 }
 

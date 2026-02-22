@@ -14,6 +14,7 @@ import {
 } from 'element-plus'
 
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { exportJobsToApi } from '@/composables/useCrawlerExport'
 import { useModel } from '@/composables/useModel'
 import { useStatistics } from '@/composables/useStatistics'
 import { useConf } from '@/stores/conf'
@@ -155,6 +156,9 @@ onMounted(async () => {
     logger.error('初始化分页器失败', { error: e })
     ElMessage.error(`分页器初始失败: ${e instanceof Error ? e.message : '未知错误'}`)
   })
+
+
+  window.__bh_exportJobsToApi = exportJobsToApi
 
   const t = setInterval(() => {
     void signedKey.refreshSignedKeyInfo()
